@@ -681,14 +681,39 @@ export default {
             `<a class="card" href="/sdk/${s.file}"><b>${s.language}</b><span>${s.file}</span></a>`).join('');
           const html = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>日志中心 SDK</title>
-<style>body{font-family:system-ui,sans-serif;background:#0f1115;color:#e8eaf0;margin:0;padding:24px}
-h1{font-size:20px}p{color:#9aa3b2}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
-.card{display:block;background:#1a1e27;border:1px solid #2a2f3c;border-radius:12px;padding:16px;color:inherit;text-decoration:none}
-.card:hover{border-color:#f5a623}.card span{display:block;color:#9aa3b2;font-family:monospace;margin-top:4px;font-size:13px}
-a{color:#f5a623}</style></head><body>
-<h1>日志中心 SDK（${list.length} 种语言）</h1>
+<script>var t=localStorage.getItem('lc_theme');if(t)document.documentElement.setAttribute('data-theme',t);
+else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.setAttribute('data-theme','dark');</script>
+<style>
+:root{--bg:#f6f5f2;--card:#fffefb;--text:#1c1a17;--muted:#6f6a61;--border:rgba(28,26,23,.09);
+--gold:#e8a317;--gold-deep:#b97a08;--on-gold:#241a02;--hover:rgba(28,26,23,.045)}
+html[data-theme=dark]{--bg:#121110;--card:#1b1a18;--text:#ece9e2;--muted:#a39c91;
+--border:rgba(236,233,226,.09);--gold-deep:#f0b63c;--hover:rgba(236,233,226,.055)}
+*{box-sizing:border-box}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);
+color:var(--text);margin:0;-webkit-font-smoothing:antialiased}
+header{border-bottom:1px solid var(--border)}
+.hwrap{max-width:1120px;margin:0 auto;padding:0 16px;height:56px;display:flex;align-items:center;gap:9px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;color:var(--text);text-decoration:none}
+.logo em{font-style:normal;color:var(--gold-deep)}
+.lic{width:30px;height:30px;border-radius:9px;background:var(--gold);color:var(--on-gold);
+display:grid;place-items:center;font-size:15px;box-shadow:inset 0 -1px 0 rgba(0,0,0,.12)}
+main{max-width:1120px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:20px;margin:0 0 6px;letter-spacing:-.01em}
+p{color:var(--muted);font-size:14px;margin:0 0 20px}
+a{color:var(--gold-deep)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-height:84px;
+background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;
+color:inherit;text-decoration:none;transition:border-color .16s,transform .16s cubic-bezier(.23,1,.32,1)}
+.card:hover{border-color:rgba(232,163,23,.55);transform:translateY(-1px)}
+.card:active{transform:scale(.99)}
+.card b{font-size:15px}
+.card span{color:var(--muted);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
+</style></head><body>
+<header><div class="hwrap"><a class="logo" href="/"><span class="lic">▤</span><span>日志<em>中心</em></span></a></div></header>
+<main><h1>SDK（${list.length} 种语言）</h1>
 <p>点开任意文件即可在网页直接阅读源码；需要保存时在文件页用浏览器另存，或地址后加 <code>?download=1</code>。接入说明见 <a href="/docs">/docs</a>。</p>
-<div class="grid">${rows}</div></body></html>`;
+<div class="grid">${rows}</div></main></body></html>`;
           return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8' } });
         }
         return json({ ok: true, sdks: list });
