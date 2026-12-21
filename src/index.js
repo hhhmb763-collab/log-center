@@ -7,7 +7,9 @@ import { SDK_LIST, SDK_FILES } from './sdk.js';
 const VERSION = '1.0.0';
 const LEVELS = ['verbose', 'debug', 'info', 'warn', 'error', 'fatal'];
 const LEVEL_ALIAS = { warning: 'warn', crash: 'fatal', exception: 'error', trace: 'verbose', log: 'info' };
-const PLATFORMS = ['android', 'ios', 'windows', 'macos', 'linux', 'web', 'game', 'other'];
+const PLATFORMS = ['android', 'ios', 'harmonyos', 'windows', 'macos', 'linux', 'web',
+  'wechat_mp', 'alipay_mp', 'android_tv', 'wearos', 'game', 'unity', 'unreal', 'godot',
+  'steam', 'xbox', 'playstation', 'nintendo', 'vr', 'server', 'embedded', 'extension', 'cli', 'other'];
 const MAX_BODY = 512 * 1024;
 const MAX_BATCH = 100;
 

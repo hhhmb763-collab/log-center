@@ -223,7 +223,7 @@ lc_error net "请求超时"
 | GET/DELETE | /api/v1/admin/agent-tokens[/{id}] | 列出/吊销 Agent 令牌 |
 | POST | /api/v1/admin/cleanup | 立即按保留天数清理过期日志 |
 
-平台 platform 取值：android / ios / windows / macos / linux / web / game / other。
+平台 platform 取值：android / ios / harmonyos / windows / macos / linux / web / wechat_mp / alipay_mp / android_tv / wearos / game / unity / unreal / godot / steam / xbox / playstation / nintendo / vr / server / embedded / extension / cli / other。
 日志保留：每个应用可设 retention_days（默认 30 天），每天凌晨自动清理。
 Webhook：应用可填 webhook_url，出现 webhook_levels（默认 fatal）时 POST 通知，同一问题 10 分钟内只通知一次。
 限流：每个应用每分钟最多 1200 条。
@@ -327,7 +327,7 @@ export function openApiSpec(origin) {
         post: { summary: '新建应用，返回 api_key（只显示一次）', security: bearer,
           requestBody: { required: true, content: { 'application/json': { schema: { type: 'object',
             properties: { name: { type: 'string' }, package_name: { type: 'string' },
-              platform: { type: 'string', enum: ['android', 'ios', 'windows', 'macos', 'linux', 'web', 'game', 'other'] },
+              platform: { type: 'string', enum: ['android', 'ios', 'harmonyos', 'windows', 'macos', 'linux', 'web', 'wechat_mp', 'alipay_mp', 'android_tv', 'wearos', 'game', 'unity', 'unreal', 'godot', 'steam', 'xbox', 'playstation', 'nintendo', 'vr', 'server', 'embedded', 'extension', 'cli', 'other'] },
               description: { type: 'string' }, retention_days: { type: 'integer' },
               webhook_url: { type: 'string' }, webhook_levels: { type: 'string' } },
             required: ['name', 'package_name'] } } } },

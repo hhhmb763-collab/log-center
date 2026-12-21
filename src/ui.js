@@ -169,6 +169,9 @@ $('#themeBtn').onclick=function(){
  document.documentElement.setAttribute('data-theme',cur);localStorage.setItem('lc_theme',cur);
 };
 
+var PLATS=[['android','Android'],['ios','iOS'],['harmonyos','鸿蒙 HarmonyOS'],['windows','Windows'],['macos','macOS'],['linux','Linux'],['web','网页 Web'],['wechat_mp','微信小程序'],['alipay_mp','支付宝小程序'],['android_tv','电视/盒子 Android TV'],['wearos','手表 WearOS'],['game','游戏（通用）'],['unity','Unity'],['unreal','Unreal'],['godot','Godot'],['steam','Steam'],['xbox','Xbox'],['playstation','PlayStation'],['nintendo','Nintendo Switch'],['vr','VR / AR'],['server','服务器 / 后端'],['embedded','嵌入式 / IoT'],['extension','浏览器扩展'],['cli','命令行工具'],['other','其他']];
+function platLabel(v){var f=PLATS.find(function(p){return p[0]===v});return f?f[1]:v}
+
 // ---------- nav / router ----------
 var VIEWS=[['dashboard','总览','layout-dashboard'],['apps','应用','layout-grid'],['logs','日志','list-filter'],['issues','问题','bug'],['terminal','终端','terminal'],['docs','文档','book-open'],['settings','设置','settings']];
 function refreshIcons(){if(window.lucide)lucide.createIcons()}
@@ -205,7 +208,7 @@ async function viewDashboard(){
  var appCards=state.apps.map(function(a){
   return '<div class="card appcard" onclick="openAppLogs('+a.id+')"><div><span class="dot" style="background:'+esc(a.color)+'"></span><b>'+esc(a.name)+'</b> '
    +(a.enabled?'':'<span class="badge lv-verbose">已停用</span>')+'</div>'
-   +'<div class="muted mono">'+esc(a.package_name)+' · '+esc(a.platform)+'</div>'
+   +'<div class="muted mono">'+esc(a.package_name)+' · '+esc(platLabel(a.platform))+'</div>'
    +'<div class="muted" style="margin-top:6px">今日 '+a.today_logs+' 条 · 24h错误 '+a.errors_24h+' · 崩溃 '+a.fatals_24h+' · 最后日志 '+ago(a.last_log_at)+'</div></div>'}).join('');
  var recent=d.recent_errors.map(function(l){return logRowHtml(l,true)}).join('')||'<div class="empty">近来没有错误，挺好 🎉</div>';
  $('#view').innerHTML=
@@ -263,7 +266,7 @@ async function viewApps(){
   return '<div class="card"><div class="row" style="justify-content:space-between"><div>'
    +'<span class="dot" style="background:'+esc(a.color)+'"></span><b style="font-size:16px">'+esc(a.name)+'</b> '
    +(a.enabled?'':'<span class="badge lv-verbose">已停用</span>')+'</div>'
-   +'<div class="muted">'+esc(a.platform)+' · 保留'+a.retention_days+'天</div></div>'
+   +'<div class="muted">'+esc(platLabel(a.platform))+' · 保留'+a.retention_days+'天</div></div>'
    +'<div class="mono muted" style="margin-top:4px">'+esc(a.package_name)+'</div>'
    +(a.description?'<div style="margin-top:4px">'+esc(a.description)+'</div>':'')
    +'<div class="muted" style="margin-top:6px">共 '+a.total_logs+' 条 · 今日 '+a.today_logs+' · 24h错误 '+a.errors_24h+' · 最后 '+ago(a.last_log_at)+'<br>密钥 '+esc(a.key_prefix)+'</div>'
@@ -282,12 +285,12 @@ async function viewApps(){
 }
 function appForm(id){
  var a=id?state.apps.find(function(x){return x.id===id}):{name:'',package_name:'',platform:'android',description:'',color:'#f5a623',retention_days:30,webhook_url:'',webhook_levels:'fatal',enabled:true};
- var plats=['android','ios','windows','macos','linux','web','game','other'];
+ var plats=PLATS;
  modal('<h2>'+(id?'编辑应用':'添加应用')+'</h2>'
   +'<label>软件名 *</label><input id="f_name" style="width:100%" value="'+esc(a.name)+'" placeholder="如 我的游戏">'
   +'<label>包名 *</label><input id="f_pkg" style="width:100%" value="'+esc(a.package_name)+'" placeholder="如 com.example.game">'
   +'<label>平台</label><select id="f_platform" style="width:100%">'
-  +plats.map(function(p){return '<option '+(a.platform===p?'selected':'')+'>'+p+'</option>'}).join('')+'</select>'
+  +plats.map(function(p){return '<option value="'+p[0]+'" '+(a.platform===p[0]?'selected':'')+'>'+p[1]+'</option>'}).join('')+'</select>'
   +'<label>说明</label><input id="f_desc" style="width:100%" value="'+esc(a.description||'')+'">'
   +'<div class="row"><div style="flex:1"><label>颜色</label><input id="f_color" type="color" value="'+esc(a.color||'#f5a623')+'" style="width:100%;height:38px;padding:2px"></div>'
   +'<div style="flex:1"><label>日志保留天数</label><input id="f_ret" type="number" min="1" max="365" value="'+a.retention_days+'" style="width:100%"></div></div>'
