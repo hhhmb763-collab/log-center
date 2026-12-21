@@ -1,0 +1,22 @@
+# 复制为 wrangler.toml 后按你的 Cloudflare 账号修改
+name = "log-center"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# 可选：绑定自己的域名（Cloudflare 会自动建 DNS 记录），不用就删掉这段
+# routes = [
+#   { pattern = "log.example.com", custom_domain = true },
+# ]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "log-center"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+# 每天定时清理过期日志：19:30 UTC = 03:30 Asia/Shanghai
+[triggers]
+crons = ["30 19 * * *"]
+
+[observability]
+enabled = true

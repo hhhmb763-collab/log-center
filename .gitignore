@@ -1,0 +1,6 @@
+.secrets/
+.wrangler/
+node_modules/
+.dev.vars
+wrangler.toml
+__pycache__/
