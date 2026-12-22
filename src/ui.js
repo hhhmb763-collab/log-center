@@ -450,7 +450,7 @@ function showAuth(isSetup){
   +'<h2>软件和游戏的日志，<br><em>一处看全</em>。</h2>'
   +'<p>崩溃、错误、运行日志实时汇聚，<br>网页、CLI 和 AI Agent 都能查。</p>'
   +'<div class="auth-feats">'
-  +'<div><i data-lucide="layout-grid"></i>17 种语言单文件 SDK，三行接入</div>'
+  +'<div><i data-lucide="layout-grid"></i>24 种语言/引擎单文件 SDK，三行接入</div>'
   +'<div><i data-lucide="bug"></i>相同错误自动合并成问题组</div>'
   +'<div><i data-lucide="bot"></i>MCP + REST API，AI Agent 直接操作</div>'
   +'<div><i data-lucide="shield-check"></i>四层鉴权，应用密钥互相隔离</div>'
@@ -646,7 +646,14 @@ var SDK_LANGS=[
  ['lua','Lua','logcenter.lua','local log = require("logcenter")\\nlog.init("KEY", "1.0.0")\\nlog.info("app", "启动完成")'],
  ['godot','Godot','LogCenter.gd','LogCenter.init("KEY", "1.0.0")\\nLogCenter.info("app", "启动完成")'],
  ['shell','Shell/Bash','logcenter.sh','. ./logcenter.sh\\nlc_init "KEY" "1.0.0"\\nlc_info app "启动完成"'],
- ['powershell','PowerShell','logcenter.ps1','. .\\logcenter.ps1\\nInitialize-LogCenter -Key "KEY" -Version "1.0.0"\\nWrite-LcInfo app "启动完成"']
+ ['powershell','PowerShell','logcenter.ps1','. .\\logcenter.ps1\\nInitialize-LogCenter -Key "KEY" -Version "1.0.0"\\nWrite-LcInfo app "启动完成"'],
+ ['unreal','Unreal Engine','LogCenterUnreal.h','FLogCenter::Init(TEXT("KEY"), TEXT("1.0.0"));\\nFLogCenter::Info(TEXT("app"), TEXT("启动完成"));'],
+ ['cocos','Cocos Creator','logcenter_cocos.ts','LogCenter.init("KEY", "1.0.0");\\nLogCenter.installCrashHandler();\\nLogCenter.info("app", "启动完成");'],
+ ['defold','Defold','logcenter_defold.lua','local log = require("logcenter_defold")\\nlog.init("KEY", "1.0.0")\\nlog.info("app", "启动完成")'],
+ ['rpgmaker','RPG Maker','LogCenterRPGMaker.js','// 插件参数填密钥后：\\nLogCenter.info("app", "启动完成");'],
+ ['renpy',"Ren'Py",'logcenter_renpy.rpy','$ logcenter_init("KEY", "1.0.0")\\n$ logcenter_info("app", "启动完成")'],
+ ['gamemaker','GameMaker','logcenter_gamemaker.gml','logcenter_init("KEY", "1.0.0");\\nlogcenter_info("app", "启动完成");'],
+ ['roblox','Roblox','logcenter_roblox.lua','LogCenter.init("KEY", "1.0.0")\\nLogCenter.info("app", "服务器启动")']
 ];
 function snippet(kind,key){
  var origin=location.origin;

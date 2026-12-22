@@ -23,6 +23,13 @@ const META = {
   'LogCenter.gd': 'GDScript / Godot',
   'logcenter.sh': 'Shell / Bash',
   'logcenter.ps1': 'PowerShell',
+  'LogCenterUnreal.h': 'Unreal Engine C++',
+  'logcenter_cocos.ts': 'Cocos Creator',
+  'logcenter_defold.lua': 'Defold',
+  'LogCenterRPGMaker.js': 'RPG Maker MZ/MV',
+  'logcenter_renpy.rpy': 'Ren\'Py',
+  'logcenter_gamemaker.gml': 'GameMaker',
+  'logcenter_roblox.lua': 'Roblox Luau',
 };
 const files = readdirSync(join(root, 'sdk'), { withFileTypes: true })
   .filter((d) => d.isFile() && !d.name.startsWith('.')).map((d) => d.name).sort();

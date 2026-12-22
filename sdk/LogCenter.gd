@@ -20,6 +20,8 @@ func log_msg(level: String, tag: String, message: String, stack := "") -> void:
 		"level": level, "tag": tag, "message": message,
 		"app_version": app_version, "session_id": session_id,
 		"os": OS.get_name(), "device_model": OS.get_model_name(),
+		"device_id": OS.get_unique_id().md5_text().substr(0, 12),
+		"extra": {"engine": "Godot " + Engine.get_version_info().string},
 	}
 	if stack != "":
 		body["stack"] = stack
@@ -33,5 +35,8 @@ func log_msg(level: String, tag: String, message: String, stack := "") -> void:
 func debug(tag: String, msg: String) -> void: log_msg("debug", tag, msg)
 func info(tag: String, msg: String) -> void: log_msg("info", tag, msg)
 func warn(tag: String, msg: String) -> void: log_msg("warn", tag, msg)
-func error(tag: String, msg: String, stack := "") -> void: log_msg("error", tag, msg, stack)
+func error(tag: String, msg: String, stack := "") -> void:
+	if stack == "":
+		stack = "\n".join(get_stack().map(func(f): return "%s:%d %s" % [f.source, f.line, f.function]))
+	log_msg("error", tag, msg, stack)
 func fatal(tag: String, msg: String, stack := "") -> void: log_msg("fatal", tag, msg, stack)

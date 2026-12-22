@@ -10,7 +10,7 @@
 - **日志上传**：单条/批量（≤100 条/次），级别 verbose/debug/info/warn/error/fatal，标签、堆栈、版本、会话、设备、用户、附加 JSON
 - **Web 界面**：总览统计与图表、应用卡片、日志筛选/搜索/实时追踪/导出、问题分组、网页终端、文档、设置；深浅主题，移动端适配
 - **问题分组**：相同错误/崩溃按指纹自动合并，可标记已解决/忽略
-- **多语言 SDK**：17 种语言单文件（Kotlin、Java、JS、TS、Python、C#/Unity、Go、Rust、PHP、Ruby、Swift、Dart/Flutter、C++、Lua、Godot、Shell、PowerShell），
+- **多语言 SDK**：24 种语言/引擎单文件（Kotlin、Java、JS、TS、Python、C#/Unity、Go、Rust、PHP、Ruby、Swift、Dart/Flutter、C++、Lua、Godot、Shell、PowerShell、Unreal、Cocos Creator、Defold、RPG Maker、Ren'Py、GameMaker、Roblox），
   `GET /sdk` 列表页，点开文件即可在网页直接阅读源码（加 `?download=1` 下载）
 - **CLI 终端**：`cli/logctl.mjs`，Node 18+ 零依赖，查日志、实时 tail、管应用、导出、管令牌
 - **AI Agent**：`GET /api/v1/agent/summary` 一句话摘要、`/llms.txt` 指南、OpenAPI `/openapi.json`、
@@ -119,7 +119,7 @@ src/index.js      Worker：REST API + 鉴权 + MCP + 定时清理
 src/ui.js         Web 界面（单文件 SPA，无构建步骤，CDN 图表/图标）
 src/docs.js       /llms.txt、/docs、/openapi.json 内容
 src/sdk.js        SDK 文件打包（由 scripts/gen-sdk.mjs 从 sdk/ 生成）
-sdk/              17 种语言单文件 SDK 源码
+sdk/              24 种语言/引擎单文件 SDK 源码
 cli/logctl.mjs    CLI 终端
 scripts/gen-sdk.mjs  改完 sdk/ 后跑它重新生成 src/sdk.js
 schema.sql        D1 表结构（Worker 也会自动建表）

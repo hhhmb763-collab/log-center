@@ -6,7 +6,7 @@ Base URL: __ORIGIN__
 用途：收集软件/游戏日志。每个软件是一个「应用」（软件名 + 包名），有独立上传密钥。
 Web 界面：__ORIGIN__/ （管理员密码登录，首次打开设置密码）
 完整文档：__ORIGIN__/docs   OpenAPI：__ORIGIN__/openapi.json   健康检查：__ORIGIN__/health
-各语言 SDK（单文件下载）：__ORIGIN__/sdk （Kotlin/Java/JS/TS/Python/C#/Go/Rust/PHP/Ruby/Swift/Dart/C++/Lua/Godot/Shell/PowerShell）
+各语言 SDK（单文件下载）：__ORIGIN__/sdk （Kotlin/Java/JS/TS/Python/C#/Go/Rust/PHP/Ruby/Swift/Dart/C++/Lua/Godot/Shell/PowerShell/Unreal/Cocos/Defold/RPGMaker/Ren'Py/GameMaker/Roblox）
 
 ## 鉴权（任选其一，放在请求头）
 - 管理员令牌 / Agent 令牌：Authorization: Bearer <token>（Agent 令牌在 Web 界面「设置」里创建，read 只读 / write 可写）
@@ -169,6 +169,13 @@ def remote_log(level, tag, message, stack=None):
 | GDScript / Godot | LogCenter.gd | __ORIGIN__/sdk/LogCenter.gd |
 | Shell / Bash | logcenter.sh | __ORIGIN__/sdk/logcenter.sh |
 | PowerShell | logcenter.ps1 | __ORIGIN__/sdk/logcenter.ps1 |
+| Unreal Engine C++ | LogCenterUnreal.h | __ORIGIN__/sdk/LogCenterUnreal.h |
+| Cocos Creator | logcenter_cocos.ts | __ORIGIN__/sdk/logcenter_cocos.ts |
+| Defold | logcenter_defold.lua | __ORIGIN__/sdk/logcenter_defold.lua |
+| RPG Maker MZ/MV | LogCenterRPGMaker.js | __ORIGIN__/sdk/LogCenterRPGMaker.js |
+| Ren'Py | logcenter_renpy.rpy | __ORIGIN__/sdk/logcenter_renpy.rpy |
+| GameMaker | logcenter_gamemaker.gml | __ORIGIN__/sdk/logcenter_gamemaker.gml |
+| Roblox Luau | logcenter_roblox.lua | __ORIGIN__/sdk/logcenter_roblox.lua |
 
 用法示例（其余语言同理，文件头注释里都有）：
 \`\`\`go
@@ -196,6 +203,10 @@ lc_info app "启动完成"
 lc_error net "请求超时"
 # 也可以直接执行：LOG_CENTER_KEY=lc_app_你的密钥 ./logcenter.sh info app "启动完成"
 \`\`\`
+游戏引擎：Unity 用 C# SDK（LogCenter.cs，含 OnUnityLog 转发）；Godot 用 LogCenter.gd 设为 Autoload；
+Unreal 用 LogCenterUnreal.h（Build.cs 加 HTTP/Json 模块）；Cocos Creator 用 logcenter_cocos.ts；
+其余 Defold / RPG Maker / Ren'Py / GameMaker / Roblox 各有单文件，文件头注释里有用法。
+Roblox 需在游戏设置开启允许 HTTP 请求，且只能服务端上报。
 微信小程序：用 wx.request POST 到 __ORIGIN__/api/v1/ingest，
 头带 Authorization: Bearer 密钥，body 同上 JSON 即可（需在小程序后台把 log.700370.xyz 加为 request 合法域名）。
 

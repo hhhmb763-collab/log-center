@@ -5,7 +5,7 @@
 ## 是什么
 
 软件/游戏日志收集服务：Cloudflare Worker + D1。Web 界面、REST API、CLI（logctl）、
-MCP（Streamable HTTP）、17 种语言单文件 SDK。无构建步骤，原生 JS。
+MCP（Streamable HTTP）、24 种语言/引擎单文件 SDK。无构建步骤，原生 JS。
 
 ## 目录结构
 
@@ -14,7 +14,7 @@ src/index.js      Worker 入口：REST API + 鉴权 + MCP + 定时清理 + /sdk 
 src/ui.js         Web 界面：单文件 SPA（HTML/CSS/JS 全在一个模板字符串里）
 src/docs.js       /llms.txt、/docs、/openapi.json 的内容源
 src/sdk.js        SDK 打包产物（生成文件，勿手改）
-sdk/              17 种语言 SDK 源码（改这里，再跑生成脚本）
+sdk/              24 种语言/引擎 SDK 源码（改这里，再跑生成脚本）
 cli/logctl.mjs    CLI 终端（Node 18+ 零依赖）
 scripts/gen-sdk.mjs  sdk/ → src/sdk.js
 schema.sql        D1 表结构参考（Worker 首次请求自动建表）
